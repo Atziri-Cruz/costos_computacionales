@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Complejidad O(n)</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+body { padding: 1.2rem; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; }
+
+.o1-array { display:flex; gap:14px; align-items:flex-end; margin-top:1rem; flex-wrap:wrap; }
+.o1-box { width:72px; height:72px; border:2px solid #2f3e46; border-radius:8px; background:#f8f4ee; display:flex; flex-direction:column; justify-content:center; align-items:center; position:relative; box-shadow: 0 2px 0 rgba(0,0,0,0.02); transition: transform .14s ease, box-shadow .14s ease, background .14s; font-weight:600; font-size:20px; color:#102a43; cursor:pointer; }
+.o1-box .value { font-size:22px; }
+.o1-index { position:absolute; bottom:-20px; font-weight:800; font-size:14px; color:#334e68; background:transparent; }
+.o1-box.highlight { background: #ffd54f; border-color: #ffba08; transform: translateY(-6px) scale(1.02); box-shadow: 0 8px 18px rgba(0,0,0,0.12); }
+.o1-controls { margin-top:8px; display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+#on-output { margin-top:.6rem; font-weight:600; color:#b00; }
+
+@media (max-width:560px) {
+  .o1-array { gap:8px; }
+  .o1-box { width:54px; height:54px; font-size:16px; }
+  .o1-box .value { font-size:18px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <h3>Costo computacional O(n)</h3>
+  <p>
+    La complejidad O(n) significa que el tiempo de ejecución del algoritmo crece
+    de forma proporcional al número de elementos de entrada.  
+    Si tienes el doble de elementos, el algoritmo tardará aproximadamente el doble de tiempo.
+  </p>
+  <p>
+    Ejemplo típico: recorrer todos los elementos de un arreglo para buscar uno en particular.
+  </p>
+
+  <!-- Gráfica O(n) -->
+  <canvas id="chartOn" width="400" height="150" style="margin-bottom:1rem;"></canvas>
+
+  <!-- Ejemplo didáctico -->
+  <h4 style="color:tomato;">Ejemplo didáctico</h4>
+  <p>Escribe una letra a buscar en el arreglo y presiona "Ejecutar".</p>
+
+  <pre style="background:#f4f4f4; padding:8px; border-radius:6px;">
+<code>
+# Ejemplo O(n)
+arreglo = ["A","B","C","D","E","F","G","H","I"]
+objetivo = <span id="codigo-valor" contenteditable="true" class="input-highlight">F</span>
+
+for elemento in arreglo:
+    if elemento == objetivo:
+        print("Encontrado:", elemento)
+        break
+</code>
+  </pre>
+
+  <!-- Controles -->
+  <div class="o1-controls">
+    <button id="on-btn" class="btn btn-danger btn-sm">Ejecutar</button>
+    <button id="on-btn-random" class="btn btn-outline-secondary btn-sm">Elegir aleatorio</button>
+  </div>
+
+  <!-- Contenedor visual del array -->
+  <div id="on-array" class="o1-array"></div>
+  <div id="on-output"></div>
+
+  <!-- Mini-quiz -->
+  <h3>Mini-quiz: Comprueba lo que viste</h3>
+  <div class="card quiz-card p-3">
+    <p><strong>1.</strong> ¿Cuál es el tiempo de recorrer todos los elementos de un arreglo?</p>
+    <div>
+      <button class="btn btn-outline-secondary btn-sm quiz-btn" data-answer="o1">O(1)</button>
+      <button class="btn btn-outline-secondary btn-sm quiz-btn" data-answer="on">O(n)</button>
+      <button class="btn btn-outline-secondary btn-sm quiz-btn" data-answer="olog">O(log n)</button>
+    </div>
+    <div class="quiz-feedback" style="margin-top:.6rem"></div>
+  </div>
+
+  <!-- Botón volver -->
+  <p style="margin-top:2rem;">
+    <a href="index.html" class="btn btn-secondary">⬅ Volver al índice</a>
+  </p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  // Gráfica O(n)
+  const ctx = document.getElementById('chartOn').getContext('2d');
+  new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: [0,1,2,3,4,5,6,7,8,9,10],
+      datasets: [{
+        label: 'O(n)',
+        data: [0,1,2,3,4,5,6,7,8,9,10],
+        borderColor: 'tomato',
+        borderWidth: 2,
+        fill: false,
+        tension: 0
+      }]
+    },
+    options: {
+      responsive: false,
+      plugins: { title: { display:true, text:'Complejidad O(n)' } },
+      scales: {
+        x: { title:{ display:true, text:'n (tamaño de entrada)' } },
+        y: { title:{ display:true, text:'Tiempo' } }
+      }
+    }
+  });
+
+  // O(n) interactivo
+  const arrOn = ["A","B","C","D","E","F","G","H","I"];
+  const arrayContainerOn = document.getElementById("on-array");
+  const outputOn = document.getElementById("on-output");
+
+  arrOn.forEach((val, idx)=>{
+    const box = document.createElement("div");
+    box.className = "o1-box";
+    box.innerHTML = `<div class="value">${val}</div><div class="o1-index">${idx}</div>`;
+    arrayContainerOn.appendChild(box);
+  });
+
+  function searchON(target){
+    const boxes = document.querySelectorAll("#on-array .o1-box");
+    boxes.forEach(b=>b.classList.remove("highlight"));
+    outputOn.textContent="";
+    let steps=0;
+    function step(i){
+      if(i>=arrOn.length){
+        outputOn.textContent=`No se encontró "${target}". Se recorrieron ${steps} elementos → O(n)`;
+        outputOn.style.color="red";
+        return;
+      }
+      const box = boxes[i];
+      box.classList.add("highlight");
+      steps++;
+      if(arrOn[i]===target){
+        box.style.background="#90ee90";
+        outputOn.textContent=`Encontrado "${target}" en posición ${i}. Se recorrieron ${steps} elementos → O(n)`;
+        outputOn.style.color="green";
+      } else {
+        setTimeout(()=>{ box.classList.remove("highlight"); step(i+1); }, 500);
+      }
+    }
+    step(0);
+  }
+
+  document.getElementById("on-btn").addEventListener("click", ()=>{
+    const val = document.getElementById("codigo-valor").innerText.trim().toUpperCase();
+    searchON(val);
+  });
+
+  document.getElementById("on-btn-random").addEventListener("click", ()=>{
+    const rand = arrOn[Math.floor(Math.random()*arrOn.length)];
+    document.getElementById("codigo-valor").innerText = rand;
+    searchON(rand);
+  });
+
+  // Mini-quiz
+  const buttons = document.querySelectorAll(".quiz-btn");
+  buttons.forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      const parentCard = btn.closest(".card");
+      const feedback = parentCard.querySelector(".quiz-feedback");
+      if(btn.dataset.answer==="on"){
+        feedback.innerHTML="<span style='color:green;font-weight:bold'>✅ Correcto</span>";
+      } else {
+        feedback.innerHTML="<span style='color:red;font-weight:bold'>❌ Incorrecto</span>";
+      }
+    });
+  });
+</script>
+</body>
+</html>

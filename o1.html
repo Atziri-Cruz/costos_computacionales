@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Ejemplo O(1) — Complejidad algorítmica</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+body { padding: 1.2rem; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; }
+
+.array-cell { display:inline-block; width:40px; height:40px; border:2px solid #445; margin:4px; text-align:center; line-height:36px; border-radius:6px; background:#f8f4ee; }
+.highlight { background:#ffd54f; box-shadow:0 0 6px rgba(0,0,0,0.08); transform: translateY(-4px); }
+.controls { margin-top:1rem; }
+#chartContainer { width:100%; max-width:720px; margin-top:1rem; }
+.quiz-card { margin-top:1rem; }
+
+.o1-array { display:flex; gap:14px; align-items:flex-end; margin-top:1rem; flex-wrap:wrap; }
+.o1-box { width:72px; height:72px; border:2px solid #2f3e46; border-radius:8px; background:#f8f4ee; display:flex; flex-direction:column; justify-content:center; align-items:center; position:relative; box-shadow: 0 2px 0 rgba(0,0,0,0.02); transition: transform .14s ease, box-shadow .14s ease, background .14s; font-weight:600; font-size:20px; color:#102a43; cursor:pointer; }
+.o1-box .value { font-size:22px; }
+.o1-index { position:absolute; bottom:-20px; font-weight:800; font-size:14px; color:#334e68; background:transparent; }
+.o1-box.highlight { background: #ffd54f; border-color: #ffba08; transform: translateY(-6px) scale(1.02); box-shadow: 0 8px 18px rgba(0,0,0,0.12); }
+.o1-controls { margin-top:8px; display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+#o1-output { margin-top:.6rem; font-weight:600; color:#0b5; }
+
+@media (max-width:560px) {
+  .o1-array { gap:8px; }
+  .o1-box { width:54px; height:54px; font-size:16px; }
+  .o1-box .value { font-size:18px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <h3>Costo computacional O(1)</h3>
+  <p>Es un tipo de complejidad constante. Esto significa que el tiempo que tarda 
+  el algoritmo en ejecutar una operación no depende de la cantidad de datos que 
+  estemos usando; siempre será el mismo.</p>
+  <p>Por ejemplo, acceder a un índice de un arreglo toma el mismo tiempo,
+  ya sea que el arreglo tenga 10, 1,000 o 1,000,000 de elementos.</p>
+
+  <!-- Gráfica O(1) -->
+  <canvas id="chartO1" width="400" height="150" style="margin-bottom:1rem;"></canvas>
+
+  <!-- Ejemplo didáctico -->
+  <h4 style="color:#1E90FF;">Ejemplo didáctico</h4>
+  <p>Escribe un índice directamente en el código y presiona "ejecutar" para ver cuál se resalta en el arreglo.</p>
+
+  <pre style="background:#f4f4f4; padding:8px; border-radius:6px;">
+<code>
+# Ejemplo de complejidad O(1)
+arreglo = ["A", "B", "C", "D", "E", "F", "G", "H", "I"]
+
+<span style="color:blue;"># INGRESA UN ÍNDICE AQUÍ</span> 
+indice = <span id="codigo-indice" contenteditable="true" class="input-highlight">   </span> <span style="color:blue;"><--</span>
+
+# Accedemos al elemento seleccionado
+elemento = arreglo[indice]
+
+print(f"El elemento en la posición {indice} es: {elemento}")
+</code>
+  </pre>
+
+  <!-- Controles -->
+  <div class="o1-controls">
+    <button id="o1-btn" class="btn btn-primary btn-sm">Ejecutar</button>
+    <button id="o1-btn-random" class="btn btn-outline-secondary btn-sm">Elegir aleatorio</button>
+  </div>
+
+  <!-- Contenedor visual del array -->
+  <div id="o1-array" class="o1-array"></div>
+  <div id="o1-output"></div>
+
+  <!-- Botón volver -->
+  <p style="margin-top:2rem;">
+    <a href="index.html" class="btn btn-secondary">⬅ Volver al índice</a>
+  </p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  // --- Gráfica O(1) ---
+  const ctxO1 = document.getElementById('chartO1').getContext('2d');
+  const nvals = [1,2,3,4,5,6,7,8,9,10];
+  const o1Values = nvals.map(()=>1);
+
+  new Chart(ctxO1, {
+    type: 'line',
+    data: {
+      labels: nvals,
+      datasets: [{
+        label: 'O(1) — costo constante',
+        data: o1Values,
+        borderColor: 'blue',
+        backgroundColor: 'rgba(0,0,255,0.2)',
+        tension: 0.3,
+        borderWidth: 2,
+        fill: true
+      }]
+    },
+    options: {
+      scales: {
+        y: { beginAtZero:true, title: { display:true, text:'Costo' } },
+        x: { title: { display:true, text:'n (tamaño del arreglo)' } }
+      }
+    }
+  });
+
+  // --- O(1) interactivo ---
+  const arrO1 = ["A","B","C","D","E","F","G","H","I"];
+  const arrayContainer = document.getElementById("o1-array");
+  const output = document.getElementById("o1-output");
+
+  arrO1.forEach((val, idx) => {
+    const box = document.createElement("div");
+    box.className = "o1-box";
+    box.innerHTML = `<div class="value">${val}</div><div class="o1-index">${idx}</div>`;
+    arrayContainer.appendChild(box);
+  });
+
+  function pickO1Index(index) {
+    const boxes = document.querySelectorAll("#o1-array .o1-box");
+    boxes.forEach(b => b.classList.remove("highlight"));
+    if (index >= 0 && index < arrO1.length) {
+      const chosen = boxes[index];
+      chosen.classList.add("highlight");
+      output.textContent = `El elemento en la posición ${index} es : ${arrO1[index]}`;
+      output.style.color = "green";
+    } else {
+      output.textContent = "Error - Introduce un valor válido";
+      output.style.color = "red";
+    }
+  }
+
+  document.getElementById("o1-btn").addEventListener("click", () => {
+    const idxText = document.getElementById("codigo-indice").innerText;
+    const idx = parseInt(idxText);
+    pickO1Index(idx);
+  });
+
+  document.getElementById("o1-btn-random").addEventListener("click", ()=>{
+    const rand = Math.floor(Math.random() * arrO1.length);
+    document.getElementById("codigo-indice").innerText = rand;
+    pickO1Index(rand);
+  });
+</script>
+</body>
+</html>

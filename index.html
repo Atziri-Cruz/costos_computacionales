@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Índice — Complejidad algorítmica</title>
+<style>
+  body{font-family:system-ui,Segoe UI,Arial;margin:0;padding:2rem;background:#fafafa;color:#122;}
+  .container{max-width:960px;margin:0 auto;}
+  header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.2rem;}
+  h1{margin:.2rem 0;}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:1rem;}
+  .card{background:white;padding:12px;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,0.04);}
+  a.button{display:inline-block;margin-top:.6rem;padding:.4rem .7rem;background:#024A86;color:#fff;border-radius:6px;text-decoration:none;}
+  footer{margin-top:2rem;font-size:.9rem;color:#556;}
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Material: Costos computacionales</h1>
+        <div>Ejemplos interactivos por tema</div>
+      </div>
+      <nav>
+        <a class="button" href="o1.html">O(1)</a>
+        <a class="button" href="on.html">O(n)</a>
+        <a class="button" href="ologn.html">O(log n)</a>
+      </nav>
+    </header>
+
+    <section>
+      <p>Selecciona un tema para ver la explicación, ejemplos y demos interactivas.</p>
+      <div class="cards">
+        <div class="card">
+          <h3>O(1) — Acceso por índice</h3>
+          <p>Operaciones cuyo tiempo no depende de n (coste constante).</p>
+          <a class="button" href="o1.html">Abrir O(1)</a>
+        </div>
+        <div class="card">
+          <h3>O(n) — Recorrer lista</h3>
+          <p>Operaciones cuyo tiempo crece linealmente con n.</p>
+          <a class="button" href="on.html">Abrir O(n)</a>
+        </div>
+        <div class="card">
+          <h3>O(log n) — Búsqueda binaria</h3>
+          <p>Algoritmos que reducen la búsqueda dividiendo el espacio.</p>
+          <a class="button" href="ologn.html">Abrir O(log n)</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <small>© 2025 — Material Análisis de Algoritmos 1611</small>
+    </footer>
+  </div>
+</body>
+</html>
